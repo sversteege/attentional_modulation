@@ -1,0 +1,47 @@
+﻿paper;MI;normalization;change (%);data;baseline subtracted (y/n);notes
+McAdams1999;0,038461538;none;8;SUA;n;Tuning curves. Amplitude increased by 8% for each neuron individually. We can also take the 6% for the population.  No normalization. 
+Buffalo2009;0,02;direct MI;4,081632653;SUA;n;median MI from distribution, also time average of measurement window, firing rates. No baseline substraction
+Wannig2011_color_trace;0,1585;global peak;37,659;MUA;y;The above are not accurate since their reported A-U is not convertible to A-U / A+U . This value is extracted from the curves. However, averaging is done which affects the AMI
+Wannig2011_fate_trace;0,0956;global peak;21,1382;MUA;y;
+Kerkoerle2017;0,2307;distractor peak;52,1131;MUA;y;200-750ms. Since AMI is computed on mean trace, this also effects the value of the AMI.
+Luck1997;-0,02;direct MI;-3,921568627;SUA;y;this is mean of histogram, authors note no effect of attention. Baseline substracted before AMI. Authors found baseline increase in V2 and V4 due to attention. Att vs Unatt within the same receptive field.
+Moran1985;0;direct AI;0;SUA;y;AI = R_un / R_att. Authors state no modulation.
+Roelfsema1998;0,135;direct MI (multiplied by 2);31,21387283;MUA;y;baseline subtracted. They actually got a value of 0.27, but they used a slightly different definition of MI (which divides by the average hence a factor of 2). Curve tracting
+Haenny1988;0,052;direct MI;10,97046414;SUA;n;Not classic attention study. Sequential matching to sample. Reward Contingent vs non-RC. Feature-specific, task relevance modulation
+Chen2008_hard_task;0,09;direct MI;19,78021978;SUA;n;Classic attention study. Task was detecting a color change ASAP. Could be easy or hard. Response window tailored per cell.
+Chen2008_easy_task;0,03;direct MI;6,18556701;SUA;n;
+Poort2012_pos;0,0781;direct MI;16,94326934;MUA;y;performed a texture-segregation task, detecting or tracing figures defined by orientation contrast while attention was directed either to the figure or away from it.
+Poort2012_neg;0,1148;direct MI;25,93764121;MUA;y;
+Poort2012_V4pos;0,143;direct MI;33,3722287;MUA;y;
+Watanabe2011_visible;0,4984;blank fix baseline;198,7240829;fMRI;;Authors report rate of change. This is usual for fMRI data. I took time window 5-20s, computed per participant AMI and then averaged over participants. Fixation baseline
+Watanabe2011_invisible;0,4699;blank fix baseline;177,2873043;fMRI;;
+MarcusvanEssen2002;0,029126214;none;6;SUA;sometimes;No statistical significant effect. Cassic attention study. Rate of change = (Rto - Raway ) / Raway. Baseline substracted. -> evoked response if possible . Otherwise use raw firing rates (in case of negative evoked response. Mean of distribution
+Somers1999_V1+;0,3268;initial fix-only baseline;97,08853238;fMRI;;Extracted MI myself. Epoch window average, 4 sec hemodynamic delay accounted for. Attentional high demanding task. (RSVP letters)
+Somers1999_V1-;0,4162;initial fix-only baseline;142,5830764;fMRI;;
+Bouvier2011;0,0739;blank baseline interleaved;15,95939963;fMRI;;Extracted MI mysef. Classic attend to vs attend away. Percent change computed from mean over trial, no pre stim baseline. Window 3-6 s. Detect accelaration/decelaration with high contrast. Interesting note that fMRI activ ity is delayed compared to stim on/off which hints to top down feedback.
+O'Connor2002_LGN;0,2692;pre block baseline, direct MI;73,67268747;fMRI;;AMI = A+U / A - U . Detect luminance changes along arc (attend to)  vs counting letters (away)
+O'Connor2002_V1;0,1358;pre block baseline, direct MI;31,42791021;fMRI;;
+Bloem2019;0,1917;interleaved fixation;47,43288383;fMRI;;Attended vs unattended gratings with fixation baseline, RSVP letter stream attend away.  
+Chen2012;0,6109;fixation trials;314,0066821;VSD;;Monkey VSD study, classic attend to and away. 
+;;;;;;
+Revisited papers:;;;;;;These papers were revisited due to the fact that they reported U-A, which is not convertible to an AMI directly. However, supplementary materials and other  figures saved the day.
+Wannig2011_collinearity;0,018645731;global peak;3,8;MUA;y;activity : resp - base / (peak-base) , then for attention: time average measurement window. Reported values are largest effects. Normalization for each neuron, global = all stimulus conditions
+Wannig2011_colorsimilarity;0,014292755;global peak;2,9;MUA;y;
+Wannig2011_collandcolsim;0,018645731;global peak;3,8;MUA;y;
+Wannig2011_commonfate;0,015748031;global peak;3,2;MUA;y;
+Kerkoerle2017_wrong;0,1045;distractor peak;23,33891681;MUA;y;normalized to peak in distractor condition, MUA. Curve tracing. 
+grand mean:;;;;;;grand mean normalization, leading to non-comparable AMIs
+Watanabe1998;;grand mean;;fMRI;;Not useful paper, authors do not state clearly what they normalize to.  Also impossible to compute AMI since the attend away condition has mean < 0 . Due to grand mean?
+Ghandi1999;0,1753;grand mean;42,51242876;fMRI;;Remove linear trend data, divide voxel by mean, average voxels in ROI. I did not take their AMI, since theirs was meant to compare with other brain areas. They normalized wrt On/Off stim. Might not be comparable due to grand mean normalization
+No MI extractable:;;;;;;
+Martinez1999;;;;fMRI;;No MI extractable. 
+DeYoe1999;;;;fMRI;;"Demonstrated precise retinotopic mapping of attentional modulation in V1 and extrastriate cortex, but did not provide comparable attended–unattended contrasts; AMI values not extractable."
+Tootell1998;;passive fixation with stim;;fMRI;;Passive fixation period causes U < 0 hence no AMI extractable.
+Smith2006;;;;fMRI;;No MI extractable. Different contrast levels between control and attention experiment
+Slotnick2003;;;;fMRI;;No MI extractable since they baselineshifted each trial, removing absolute amplitudes.
+Kastner1999_sequential;-0,041;mean separate control;-7,877041306;fMRI;;Paper calculates A-U/A .  We have different definition (A-U)/(A+U) .We can show that AMI_our = AMI_their / (2-AMI_their). Time series normalized to mean signal during control.  SEQ is sequential images. SEQ stat. non sign.
+Kastner1999_simultaneous;0,069;mean separate control;14,82277121;fMRI;;weird experiment
+qualitative studies:;;;;;;
+Wurtz1976;;none;;SUA;n;Weak to no effect. Qualitative study
+Motter1993;;none;;SUA;n;Strong effect. Qualitative study, see start results section
+;;;;;;
